@@ -1,39 +1,47 @@
-# P139 認臉記名 V0.8 — 三區管理者工作台
+# P139 認臉記名｜Faces & Names V0.8.3
 
-本 ZIP 是基於 GitHub P139 V0.7 現有 RPC 與資料表的**增量升級包**，不重建資料表、不刪除既有人物、群組或照片。
+**基準版：目前公開版 V0.8.2。** 本版以現有功能為範圍，僅進行 SBI-P-SDS v4.0 相容調整，不新增對戰或其他未確認功能。
 
-## 安裝
-1. 備份 GitHub 現有 `index.html`、`app.js`、`styles.css`、`config.js`，以及 Supabase P139 schema。
-2. 在 Supabase SQL Editor 執行 `Database/04_P139_V08_Admin_UI.sql`。若失敗，請勿覆蓋網站，先確認既有 V0.7 schema 欄位名稱。
-3. 將 ZIP 的 `index.html`、`app.js`、`styles.css` 上傳取代 GitHub P139 對應檔案。
-4. **保留原有 `config.js`**，不要用 `config-sample.js` 覆蓋它。
-5. 清除瀏覽器快取，重新整理，測試公開練習與管理者功能。
+## 本版變更
 
-## 三區功能
-- 人員管理：建立、搜尋、編輯姓名、別名及照片，允許尚未分組。
-- 群組管理：建立群組、重新命名；允許空群組。
-- 群組成員管理：跨群組指派、認識優先級、移出群組；人物與照片不刪除。
+- 保留公開練習、人員管理、群組管理及群組成員管理。
+- 頁尾依規範顯示機構、P101 實驗室連結、Project Code、Web Version 與實際採用的 SDS 版本。
+- 載入 P101 版本化匿名分析 SDK，分析失效不影響主功能。
+- 附 P101 專案登錄 SQL 與唯讀驗證 SQL。
+- 更新系統規格、識別評估及 V4.0 QA 紀錄。
+- 不修改 P139 現有資料表、人物、群組、照片、RPC 或 Storage 設定。
 
-## 資料安全
-- 原有 RLS/RPC-only 策略維持；新增四個 RPC 僅授權 `authenticated` 執行，函式內再次驗證 P139 系統管理者。
-- 原有 `p139-public` 公開照片 bucket 與 Storage 寫入 policy 沿用 V0.7；請確保照片適合公開。
-- 不包含 `config.js`、Service Role Key、任何真實照片。
-- 原有資料表與函式不會在本包中被刪除或清空。
+## 本次範圍決策
 
-## 相容性提醒
-本包已參考 GitHub `bagilu/P139` 的 V0.7 `index.html`、`app.js`、`README.md` 與現有 SQL 函式名稱設計；因無法在此環境直接連線到使用中的 Supabase 專案進行整合測試，部署前務必先在測試環境驗證。SQL 若因既有資料表欄位差異失敗，交易會回滾，應先比對現有 schema 再修正。
+依照以目前公開版為基礎的指示，保留 V0.8.2 的繁體中文介面與現有練習首頁；中英日切換、獨立說明首頁、JPG 主視覺及對戰功能暫不納入。
+
+## 安裝與部署
+
+1. 備份目前網站檔案及 Supabase P139 資料庫。
+2. 將 ZIP 的 `index.html`、`app.js`、`styles.css` 部署至目前 P139 網站。
+3. **保留部署環境現有的 `config.js`，不要用 `config-sample.js` 覆蓋。** ZIP 不含實際設定檔或金鑰。
+4. 由 P101 授權管理者執行 `Database/P139_P101_Analytics_Register.sql`，再以 `Database/P139_P101_Analytics_Verify.sql` 唯讀驗證。此為 P101 中央平台操作，不是 P139 migration。
+5. 以匿名訪客及管理者測試練習、登入、人物管理、群組管理與照片顯示；完成 `docs/qa-sds-v4.0.md` 中的部署後檢查。
+
+本版沒有 P139 業務資料庫 migration。**不要為本版重跑 01、02、04 或 05 SQL**；既有資料與設定均保留。
+
+## 現有功能
+
+- 公開群組免登入練習；答案比對及本機個人紀錄。
+- 管理者建立、搜尋、編輯人物資料及照片。
+- 系統管理者建立與重新命名群組、管理群組成員。
+- 同一人物可加入多個群組；移出群組不刪除人物或照片。
+- P130 維護共用管理者帳號。
+
+## 照片與分析
+
+既有公開群組使用 Supabase 公開 `p139-public` bucket。只可放入獲准公開學習的人物照片，不可新增學生或其他私人照片。V4.0 要求記錄肖像授權、用途及風險；目前資料的個別授權證據仍待管理者核對，狀態列為 REVIEW，詳見 `docs/identification-review.md`。
+
+P101 共用分析 SDK 使用 7 天有效期的隨機訪客識別碼，記錄頁面瀏覽、活動心跳、session、裝置類型、來源網域與瀏覽活動時間；不傳送原始 IP。登錄完成後，須在 P101 後台確認 P139 事件確實入帳。
 
 ## 版本
-V0.8 — 三區管理者介面與卡內基引言（1936）。
 
+- 基準：V0.8.2（三區管理者工作台）
+- 本版：V0.8.3（V4.0 相容修正）
+- SBI-P-SDS：v4.0
 
-## V0.8.2 hotfix
-1. If V0.8 SQL has already been run, execute only `Database/05_P139_V081_Fix.sql` in Supabase SQL Editor.
-2. Upload `index.html`, `app.js`, `styles.css` to GitHub Pages. Keep existing `config.js`.
-3. Success and error messages for person/group/assignment actions now appear next to their controls.
-4. Existing people, groups, group assignments, and photos are preserved.
-
-## V0.8.2 選項保留修正
-- 每次刷新管理清單前記住群組、人員及優先級，刷新後如選項仍存在便恢復。
-- 連續加入人員不再重設群組或優先級。
-- 本次僅需更新 `app.js`；不需執行新 SQL，保留 `config.js`。
