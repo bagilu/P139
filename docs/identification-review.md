@@ -1,6 +1,6 @@
 # P139 公共價值與數位治理識別評估
 
-**Project Code:** P139｜**Web Version:** V0.8.6｜**SDS:** SBI-P-SDS v4.0  
+**Project Code:** P139｜**Web Version:** V0.8.7｜**SDS:** SBI-P-SDS v4.0  
 **總狀態:** REVIEW（需管理者複核）
 
 | 項目 | 評估與處理 |
