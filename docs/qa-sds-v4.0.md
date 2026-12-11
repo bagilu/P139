@@ -1,8 +1,8 @@
-# P139 V0.8.3 — SBI-P-SDS v4.0 交付檢查
+# P139 V0.8.4 — SBI-P-SDS v4.0 交付檢查
 
-**基準:** GitHub `bagilu/P139` 公開版 V0.8.2  
+**基準:** GitHub `bagilu/P139` 公開版 V0.8.3  
 **檢查日期:** 2026-12-11（Asia/Taipei）  
-**範圍:** ZIP 內容與唯讀資料庫檢查；尚未部署 V0.8.3。
+**範圍:** ZIP 內容與唯讀資料庫檢查；紅白對抗使用模擬 RPC 完成主要流程檢查，尚未部署。
 
 | QA | 狀態 | 證據／待辦 |
 |---|---|---|
@@ -12,12 +12,14 @@
 | QA-05/06 grants、policies | PASS（本版範圍） | 無新增表與權限；保留既有 P139 SQL。 |
 | QA-07/08/09 RPC/權限 | REVIEW | 需在 Supabase 執行角色允許／拒絕測試。 |
 | QA-10 秘密與設定 | PASS（ZIP） | ZIP 不含 config.js、service_role 或秘密，只含 config-sample.js。 |
-| QA-11 密碼顯示切換 | PASS（既有功能） | V0.8.2 管理者登入仍有顯示／隱藏控制。 |
+| QA-11 密碼顯示切換 | PASS（既有功能） | 既有管理者登入仍有顯示／隱藏控制。 |
 | QA-12 repo 設定檔 | REVIEW（GitHub） | ZIP 不含 config.js；目前 main 分支仍追蹤 config.js，需另定不破壞部署的設定注入方式。 |
 | QA-13 SQL 範圍 | PASS | P139 SQL 只處理 P139；P101 登錄 SQL 獨立並限定 P139 一筆。 |
-| QA-15 cache busting | PASS（靜態檢查） | app.js 與 styles.css 使用 V0.8.3 參數。 |
-| QA-16 footer/SDS | PASS（靜態檢查） | 頁尾依序列出機構、P101、P139、V0.8.3、SDS v4.0。 |
+| QA-15 cache busting | PASS（靜態檢查） | app.js 與 styles.css 使用 V0.8.4 參數。 |
+| QA-16 footer/SDS | PASS（靜態檢查） | 頁尾依序列出機構、P101、P139、V0.8.4、SDS v4.0。 |
 | QA-18 名稱/網址 | PASS（靜態檢查） | Project Code、版本與 P101 HTTPS 連結一致。 |
+| V0.8.4-01 紅白對抗 | PASS（模擬 RPC） | 模擬流程驗證六題輪流、每隊三題、15 秒限時、100/0 計分、平手加賽及勝負畫面；不新增 DB 或手機連線。仍需部署後實際走完一場。 |
+| V0.8.4-02 優先級暫停 | PASS（靜態檢查） | 公開練習不再依優先級過濾；管理介面隱藏選擇；新增成員固定使用既有值 2；舊值保留。 |
 | QA-23 肖像權利 | REVIEW | 個別照片授權文件尚待管理者核對。 |
 | QA-24 P101 識別連結 | PASS（靜態檢查） | 可操作連結指向 P101，鍵盤可聚焦。 |
 | QA-25 P101 SDK | PASS（靜態檢查） | 首頁載入版本化 SDK，Project Code=P139，使用既有 Edge Function。 |
@@ -34,9 +36,9 @@
 | QA-37–40 新首頁/語言 | N/A | 本版不改入口、不加語言或首頁主視覺；部署後仍須回歸測試原功能。 |
 | QA-41 決策紀錄 | PASS | README 與本檢查表已記錄。 |
 | QA-42–48 多語動態內容 | N/A | 未核准多語內容流程；不新增翻譯、回退或 AI 翻譯。 |
-| ZIP 完整性 | PASS | `zip -T`、項目清單、版本字串與必要檔案檢查通過。 |
+| ZIP 完整性 | PASS | `zip -T`、項目清單、版本字串及排除 config.js 檢查通過。 |
 
 ## 判定
 
-本 ZIP 為 V4.0 相容修正版候選，仍有部署後驗證及人工 REVIEW 項目；未宣稱 P139 已完全通過 SDS v4.0 或取得 SBI-SC。
+本 ZIP 為 V0.8.4 候選，仍有部署後驗證及人工 REVIEW 項目；紅白對抗尚需部署後實際走完一場。未宣稱 P139 已完全通過 SDS v4.0 或取得 SBI-SC。
 
